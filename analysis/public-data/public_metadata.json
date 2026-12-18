@@ -6,6 +6,8 @@
   "minimum_public_cell_size": 5,
   "private_source_hash_published": false,
   "individual_records_published": false,
+  "demographic_breakdowns_published": false,
+  "response_completeness_table_published": false,
   "scenario_level_counts_published": false,
   "rating_distribution_published": false
 }
