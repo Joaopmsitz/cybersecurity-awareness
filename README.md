@@ -1,4 +1,6 @@
 # Cybersecurity Awareness
+
+[![Public data and figure checks](https://github.com/Joaopmsitz/cybersecurity-awareness/actions/workflows/public-data-checks.yml/badge.svg)](https://github.com/Joaopmsitz/cybersecurity-awareness/actions/workflows/public-data-checks.yml)
 ### Digital Safety in Everyday Life: Recognizing Scams and Protecting Yourself
 
 An applied cybersecurity-awareness project combining phishing education, practical social-engineering scenarios, Google Forms automation, and privacy-conscious Python analysis.
