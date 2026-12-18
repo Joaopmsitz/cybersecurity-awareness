@@ -6,26 +6,30 @@ Google Forms was used to deliver the questionnaire and collect responses. The fo
 
 ## Google Apps Script
 
-The supplied Apps Script was a targeted updater for an existing Google Form, not a form generator. It used the Forms Service (`FormApp`) to locate Section 5, identify anchor questions, create or update a fake-store multiple-choice item, position it, replace a linear scale with a native five-star `RatingItem`, and validate the result. `LockService` was used as a concurrency guard.
+The project used a targeted Google Apps Script updater for an existing Google Form, not a form generator. It used the Forms Service (`FormApp`) to locate Section 5, identify anchor questions, create or update a fake-store multiple-choice item, position it, replace a linear scale with a native five-star `RatingItem`, and validate the result. `LockService` was used as a concurrency guard.
 
-The original script included conditional response deletion through `deleteAllResponses()` when replacing the evaluation question. This is destructive and is not part of the public code artifact. The repository intentionally documents the automation rather than publishing an executable form-modification script.
+The original script contains the private Google Form ID and a conditional call to `form.deleteAllResponses()`. This operation permanently deletes responses stored in Google Forms and must not be exposed in a public code sample or run casually. The script is intentionally not included in this repository; only its behaviour is documented.
 
 ## Analysis and figures
 
-The final statistical analysis was originally prepared with Python, pandas, and matplotlib. The project contains a private-data analysis stage and a separate public-output stage. Detailed aggregates are written locally; the disclosure-control step removes or combines low-frequency cells before anything is copied to the public output directory. The seven figures in `results/figures/` are generated only from the public-safe CSV files.
+The project contains a private-data analysis stage and a separate public-output stage. Detailed aggregates are written locally; the disclosure-control step removes or combines low-frequency cells before anything is copied to the public output directory. The seven figures in `results/figures/` are generated only from the public-safe CSV files.
 
-To regenerate the figures:
+Install all project dependencies from the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
+```
+
+To regenerate the public figures:
+
+```bash
 python analysis/scripts/make_figures.py
 ```
 
-To sanitize fresh outputs from the private analysis:
+To rerun the full local pipeline on Windows, keep the original response workbook in the ignored `data/private/` directory and run:
 
-```bash
-python analysis/scripts/sanitize_public_outputs.py
-python analysis/scripts/make_figures.py
+```powershell
+.\RUN_ANALYSIS.ps1
 ```
 
 The private response workbook and any private occupation mapping must remain in a git-ignored local directory. The public figure generator must never read the private workbook.
