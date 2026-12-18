@@ -119,9 +119,8 @@ More detail, denominators and interpretation notes are available in [the finding
 | [docs/methodology.md](docs/methodology.md) | Study design, collection sequence, denominators and limitations |
 | [docs/findings.md](docs/findings.md) | Detailed descriptive results |
 | [docs/data-provenance.md](docs/data-provenance.md) | Source dataset, local execution record and reproducibility limits |
-| [docs/implementation.md](docs/implementation.md) | Google Forms and Apps Script implementation notes |
+| [docs/implementation.md](docs/implementation.md) | Google Forms, Apps Script and analysis implementation notes |
 | [docs/privacy-and-ethics.md](docs/privacy-and-ethics.md) | Privacy and disclosure-control approach |
-| [scripts/apps-script/](scripts/apps-script/) | Documentation of the targeted form automation |
 
 ## Data provenance and validation
 
