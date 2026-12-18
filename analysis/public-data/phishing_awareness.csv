@@ -1,0 +1,4 @@
+question_id,category,n,pct,denominator_n,denominator_basis,count_below_min_cell
+phishing_awareness,"Yes, I know what it means",32,39.0,82,respondents who answered this question,False
+phishing_awareness,"Heard of it, but cannot explain it",15,18.3,82,respondents who answered this question,False
+phishing_awareness,"No, had never heard of it",35,42.7,82,respondents who answered this question,False

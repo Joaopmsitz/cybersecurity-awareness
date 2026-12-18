@@ -1,0 +1,3 @@
+question_id,category,n,pct,denominator_n,denominator_basis,count_below_min_cell
+secure_answers_count,0-3 secure answers,6,7.3,82,respondents who answered all four scenarios,False
+secure_answers_count,4 secure answers,76,92.7,82,respondents who answered all four scenarios,False

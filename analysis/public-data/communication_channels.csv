@@ -1,0 +1,6 @@
+question_id,category,n,pct,denominator_n,denominator_basis,count_below_min_cell
+channels,WhatsApp,64,78.0,82,respondents who answered; multiple selections allowed,False
+channels,SMS or text messages,18,22.0,82,respondents who answered; multiple selections allowed,False
+channels,Email,40,48.8,82,respondents who answered; multiple selections allowed,False
+channels,"Instagram, Facebook or other social media",24,29.3,82,respondents who answered; multiple selections allowed,False
+channels,Shopping sites and other services,9,11.0,82,respondents who answered; multiple selections allowed,False

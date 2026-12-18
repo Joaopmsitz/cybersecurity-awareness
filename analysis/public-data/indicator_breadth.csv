@@ -1,0 +1,5 @@
+question_id,category,n,pct,denominator_n,denominator_basis,count_below_min_cell
+indicator_breadth,0-1 warning signs,23,28.0,82,respondents who answered; counts only the five genuine warning signs,False
+indicator_breadth,2-3 warning signs,19,23.2,82,respondents who answered; counts only the five genuine warning signs,False
+indicator_breadth,4 warning signs,9,11.0,82,respondents who answered; counts only the five genuine warning signs,False
+indicator_breadth,5 warning signs,31,37.8,82,respondents who answered; counts only the five genuine warning signs,False

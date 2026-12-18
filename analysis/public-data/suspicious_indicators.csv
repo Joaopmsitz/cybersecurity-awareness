@@ -1,0 +1,6 @@
+question_id,category,n,pct,denominator_n,denominator_basis,count_below_min_cell
+indicators,Urgent action or account-block threat,50,61.0,82,respondents who answered; multiple selections allowed,False
+indicators,Unusual or unexpected URL,49,59.8,82,respondents who answered; multiple selections allowed,False
+indicators,"Requests password, verification code or personal data",52,63.4,82,respondents who answered; multiple selections allowed,False
+indicators,Unexpected prize or benefit,61,74.4,82,respondents who answered; multiple selections allowed,False
+indicators,Urgent request for money,55,67.1,82,respondents who answered; multiple selections allowed,False

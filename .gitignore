@@ -1,0 +1,45 @@
+# Private source data — never commit
+/data/private/
+/data/private/**
+*.xlsx
+*.xls
+*.xlsm
+*.ods
+*.csv.raw
+**/responses*.csv
+**/responses*.xlsx
+**/raw-data/
+**/raw_data/
+**/unredacted/
+**/occupation_map.csv
+**/exclusions.txt
+
+# Detailed intermediate aggregates produced by the private analysis
+/analysis/aggregated-data/
+
+# Private Google Apps Script / live form code
+/scripts/apps-script/*.gs
+/scripts/apps-script/*.js
+**/*private*.gs
+**/*private*.js
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+*token*.json
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local/editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
