@@ -1,8 +1,0 @@
-question_id,category,n,pct,denominator_n,denominator_basis,count_below_min_cell
-occupation_group,Student,23,31.5,73,respondents who reported an occupation,False
-occupation_group,"IT, engineering & science",11,15.1,73,respondents who reported an occupation,False
-occupation_group,"Administrative, operations & services",9,12.3,73,respondents who reported an occupation,False
-occupation_group,"Self-employed, business & sales",9,12.3,73,respondents who reported an occupation,False
-occupation_group,"Public service, health & legal",8,11.0,73,respondents who reported an occupation,False
-occupation_group,Education,7,9.6,73,respondents who reported an occupation,False
-occupation_group,Other / not classified,6,8.2,73,respondents who reported an occupation,False

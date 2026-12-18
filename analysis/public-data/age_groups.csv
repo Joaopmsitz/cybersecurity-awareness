@@ -1,6 +1,0 @@
-question_id,category,n,pct,denominator_n,denominator_basis,count_below_min_cell
-age_group,Under 18,9,12.9,70,respondents who reported a plausible age,False
-age_group,18-24,34,48.6,70,respondents who reported a plausible age,False
-age_group,25-34,11,15.7,70,respondents who reported a plausible age,False
-age_group,35-44,9,12.9,70,respondents who reported a plausible age,False
-age_group,45+,7,10.0,70,respondents who reported a plausible age,False
