@@ -12,7 +12,7 @@ The project methodology places the educational guidance before the final practic
 
 ## Sample and period
 
-The analysis covers 82 real submissions collected from 22 to 27 October 2026. All 82 submissions were confirmed as genuine participant responses. None were excluded due to timestamp, collection day, or response pattern. The recorded consent field was positive for all 82 rows in the inspected export.
+The source export contained **82 submissions** collected from 22 to 27 October 2026. The local analysis retained all 82 rows because the consent field was affirmative for each; no rows were excluded based on timestamp, collection day, or response pattern.
 
 Optional fields had different valid denominators: age (70), occupation (73), and internet-use frequency (81). Each percentage uses the valid denominator for the corresponding question. Multiple-selection percentages use the number of respondents who answered that item and can sum to more than 100%.
 
