@@ -10,7 +10,7 @@ The questionnaire used voluntary recruitment and a convenience sample. The findi
 
 The maintainer previously ran the full workflow locally against the original response workbook using `RUN_ANALYSIS.ps1`. That execution reported 82 rows loaded, zero exclusions for lack of affirmative consent, seven figures generated and 10 automated tests passing.
 
-The public release has since been simplified: demographic breakdowns and response-completeness tables are no longer exported, and the figure generator now creates five cybersecurity-awareness visualisations. **The revised sanitizer and figure generator have not yet been rerun locally after this publication cleanup.** The earlier run is therefore an execution record for the previous version, not a test result for every change in the current revision.
+The public release has since been simplified: demographic breakdowns and response-completeness tables are no longer exported, and the figure generator now creates five cybersecurity-awareness visualisations. **The revised sanitizer has not yet been rerun locally against the maintainer's private intermediate aggregates after this publication cleanup.** GitHub Actions has successfully regenerated the five figures from the published CSVs and passed the public-output test suite. That CI run validates the public artefacts and chart generation; it does not rerun the analysis against the private workbook or execute the sanitizer with private inputs. The earlier full local run remains an execution record for the previous version.
 
 ## Workflow
 
