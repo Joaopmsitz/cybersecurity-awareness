@@ -121,6 +121,8 @@ More detail, denominators and interpretation notes are available in [the finding
 | [docs/data-provenance.md](docs/data-provenance.md) | Source dataset, local execution record and reproducibility limits |
 | [docs/implementation.md](docs/implementation.md) | Google Forms, Apps Script and analysis implementation notes |
 | [docs/privacy-and-ethics.md](docs/privacy-and-ethics.md) | Privacy and disclosure-control approach |
+| [RUN_ANALYSIS.ps1](RUN_ANALYSIS.ps1) | One-command local workflow for the maintainer |
+| [requirements.txt](requirements.txt) | Python dependencies for public figures and full local analysis |
 
 ## Data provenance and validation
 
@@ -132,12 +134,17 @@ The tests check selected parsing, aggregation and disclosure-control behaviour. 
 
 ## Reproducing the outputs
 
+Install the project dependencies:
+
+~~~bash
+python -m pip install -r requirements.txt
+~~~
+
 ### Regenerate the public figures
 
 The public figures are generated exclusively from the disclosure-controlled files in **analysis/public-data/**. The private response workbook is not required.
 
 ~~~bash
-python -m pip install -r requirements.txt
 python analysis/scripts/make_figures.py
 ~~~
 
@@ -148,7 +155,6 @@ The full analysis workflow requires the original workbook, which is intentionall
 On Windows PowerShell:
 
 ~~~powershell
-python -m pip install -r requirements-private.txt
 .\RUN_ANALYSIS.ps1
 ~~~
 
@@ -168,7 +174,7 @@ These limitations are documented alongside the results rather than hidden behind
 
 The project author confirms that faculty authorisation for publication of the **aggregated findings** was obtained. This applies to the disclosure-controlled outputs in this repository; it does not authorise publication of raw responses or respondent-level information.
 
-The original response workbook, private intermediate aggregates, private occupation mapping, exact timestamps, exact ages and free-text answers must remain local and must never be committed. The public Apps Script material is documentation-only; it does not contain an executable updater for the live form.
+The original response workbook, private intermediate aggregates, private occupation mapping, exact timestamps, exact ages and free-text answers must remain local and must never be committed. The original Apps Script is not included because it contains the private Google Form ID and a conditional operation that can irreversibly delete stored form responses. Only its implementation is described in this repository.
 
 For the full approach, see [Privacy and Ethics](docs/privacy-and-ethics.md).
 
