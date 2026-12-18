@@ -118,9 +118,18 @@ More detail, denominators and interpretation notes are available in [the finding
 | [results/figures/](results/figures/) | Seven published charts |
 | [docs/methodology.md](docs/methodology.md) | Study design, collection sequence, denominators and limitations |
 | [docs/findings.md](docs/findings.md) | Detailed descriptive results |
+| [docs/data-provenance.md](docs/data-provenance.md) | Source dataset, local execution record and reproducibility limits |
 | [docs/implementation.md](docs/implementation.md) | Google Forms and Apps Script implementation notes |
 | [docs/privacy-and-ethics.md](docs/privacy-and-ethics.md) | Privacy and disclosure-control approach |
 | [scripts/apps-script/](scripts/apps-script/) | Documentation of the targeted form automation |
+
+## Data provenance and validation
+
+The current public tables and seven figures were regenerated through the repository's local analysis workflow using the original Google Forms Excel export stored in the maintainer's private workspace. The recorded execution reported **82 rows loaded, zero excluded for lack of consent, seven figures generated and 10 automated tests passing**.
+
+An earlier review note described a limitation in that separate review session: the original workbook was not available there, so the first review package had relied on transcribed results. That caveat was superseded by the subsequent local end-to-end execution against the original workbook. The current published workflow is documented in [Data Provenance and Reproducibility](docs/data-provenance.md).
+
+The tests check selected parsing, aggregation and disclosure-control behaviour. Passing tests are useful implementation checks, not an independent audit of the original responses or proof of educational effectiveness. Because the source workbook is intentionally private, external readers can inspect the scripts and public outputs but cannot independently recompute the analysis without authorised access to the original data.
 
 ## Reproducing the outputs
 
@@ -158,7 +167,7 @@ These limitations are documented alongside the results rather than hidden behind
 
 ## Privacy and responsible publication
 
-Institutional authorisation for publication of the **aggregated findings** was obtained. The repository applies additional disclosure controls: small categories are suppressed or combined, reconstructible complementary counts are withheld, and individual-level data is excluded.
+The project author confirms that faculty authorisation for publication of the **aggregated findings** was obtained. This applies to the disclosure-controlled outputs in this repository; it does not authorise publication of raw responses or respondent-level information.
 
 The original response workbook, private intermediate aggregates, private occupation mapping, exact timestamps, exact ages and free-text answers must remain local and must never be committed. The public Apps Script material is documentation-only; it does not contain an executable updater for the live form.
 
