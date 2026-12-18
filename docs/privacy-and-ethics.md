@@ -1,6 +1,6 @@
 # Privacy and Ethics
 
-## Data minimization
+## Data minimisation
 
 The source questionnaire included optional age, occupation, and internet-use questions. The public repository contains no respondent-level records, exact timestamps, exact ages, raw occupation strings, free-text answers, response IDs, contact details, Google Form IDs, credentials, or hashes of the private workbook.
 
@@ -16,9 +16,9 @@ The dataset includes participants under 18. The public outputs do not publish ex
 
 ## Consent and publication scope
 
-The recorded consent response indicates agreement to participate in an academic activity and use of responses for academic purposes. This does not automatically establish permission for unrestricted public posting on GitHub. Before public release, the author should confirm that the participant information and consent wording, academic supervisor/institutional requirements, and any rules applicable to minors permit publication of non-identifying aggregate results.
+The project author confirms that faculty authorisation for public dissemination of the **aggregated findings** was obtained. The public repository is limited to disclosure-controlled tables and charts. This confirmation is not an authorisation to publish the raw workbook, individual responses, exact timestamps, free-text answers or other respondent-level information.
 
-No institutional ethics approval, parental consent, or broader publication authorization is claimed here because such confirmation was not provided in the materials reviewed.
+This repository does not claim a separate formal research ethics committee review, parental consent documentation, or permission to release identifiable data. The original workbook remains private.
 
 ## Apps Script safety
 
@@ -26,4 +26,4 @@ The private original Apps Script is not included. The public repository contains
 
 ## Release status
 
-**Hold public release until permission to publish aggregate results has been confirmed.** The files in this review package are prepared for local review; the original response workbook must remain private.
+The public repository contains aggregated, disclosure-controlled outputs only. The author-confirmed faculty authorisation applies to publication of those aggregate findings. The original response workbook, detailed intermediate aggregates, private occupation mapping and any respondent-level exports must remain outside GitHub.
