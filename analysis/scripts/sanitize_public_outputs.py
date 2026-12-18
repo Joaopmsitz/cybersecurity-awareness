@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Create public-safe aggregate tables from the detailed local analysis outputs.
+"""Create public-safe aggregate tables from the detailed outputs of analyze.py.
 
-This script expects Claude's detailed tables in analysis/aggregated-data/ and
-writes only disclosure-controlled tables to analysis/public-data/.
+This script expects private detailed aggregate tables in analysis/aggregated-data/
+and writes only disclosure-controlled tables to analysis/public-data/.
 Never commit analysis/aggregated-data/ or data/private/.
 """
 from __future__ import annotations
