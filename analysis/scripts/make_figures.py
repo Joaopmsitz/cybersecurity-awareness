@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate five public figures from disclosure-controlled CSVs only."""
+"""Generate five publication-safe figures from public aggregate CSVs only."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -10,33 +10,37 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import MultipleLocator, PercentFormatter
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "analysis" / "public-data"
 OUT = ROOT / "results" / "figures"
 
-BLUE = "#1F4E79"
-MID = "#5B8DB8"
-ORANGE = "#D9822B"
-GREY = "#8A94A6"
-LIGHT = "#DDE3EA"
-TEXT = "#1F2933"
-MUTED = "#5F6B7A"
+# Shared visual identity inspired by the alternate review package.
+NAVY = "#17324D"
+BLUE = "#287DA8"
+TEAL = "#2A9D8F"
+AMBER = "#E9C46A"
+CORAL = "#E76F51"
+TEXT = "#243746"
+MUTED = "#718096"
+GRID = "#E8EDF2"
 
-LEGACY_FILES = (
-    "fig01_participant_profile.png",
-    "fig02_age_groups.png",
-    "fig03_communication_channels.png",
-    "fig04_phishing_awareness.png",
-    "fig05_suspicious_indicators.png",
-    "fig06_practical_scenarios.png",
-    "fig07_guidance_evaluation.png",
+FIGURES = (
+    "fig01_communication_channels.png",
+    "fig02_phishing_awareness.png",
+    "fig03_suspicious_indicators.png",
+    "fig04_practical_scenarios.png",
+    "fig05_guidance_evaluation.png",
 )
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 9.5,
+    "font.size": 9,
+    "axes.labelcolor": MUTED,
+    "xtick.color": MUTED,
+    "ytick.color": TEXT,
+    "savefig.facecolor": "white",
     "figure.facecolor": "white",
 })
 
@@ -48,180 +52,212 @@ def read(name: str) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def base(title: str, subtitle: str, footnote: str):
-    figure = plt.figure(figsize=(10, 5.8), dpi=150)
-    figure.text(0.045, 0.965, title, ha="left", va="top",
-                fontsize=16, fontweight="bold", color=TEXT)
-    figure.text(0.045, 0.91, subtitle, ha="left", va="top",
-                fontsize=9, color=MUTED)
-    footer = (
-        f"{footnote}  N = 82. Voluntary convenience sample; "
-        "descriptive only, not generalisable."
-    )
-    figure.text(0.045, 0.025, footer, ha="left", va="bottom",
-                fontsize=7.2, color=MUTED, wrap=True)
-    return figure
+def canvas(title: str, subtitle: str, note: str, *, size=(10.8, 6.3)):
+    fig = plt.figure(figsize=size, dpi=160)
+    fig.text(0.055, 0.955, title, ha="left", va="top",
+             fontsize=17, fontweight="bold", color=NAVY)
+    fig.text(0.057, 0.900, subtitle, ha="left", va="top",
+             fontsize=9.2, color=MUTED)
+    fig.text(0.057, 0.035, note, ha="left", va="bottom",
+             fontsize=7.4, color=MUTED, wrap=True)
+    return fig
 
 
-def horizontal_bars(ax, labels, percentages, counts, colors=None, wrap=32):
-    y_positions = np.arange(len(labels))
-    bar_colors = colors or [BLUE] * len(labels)
-
-    ax.barh(y_positions, percentages, color=bar_colors, height=0.62, zorder=3)
-    ax.set_yticks(y_positions)
-    ax.set_yticklabels([textwrap.fill(str(value), wrap) for value in labels])
-    ax.invert_yaxis()
-    ax.set_xlim(0, 100)
-    ax.set_xticks(np.arange(0, 101, 20))
+def style_axis(ax, *, xmax=100, xlabel="% of respondents", tick_step=20):
+    ax.set_xlim(0, xmax)
+    ax.xaxis.set_major_locator(MultipleLocator(tick_step))
     ax.xaxis.set_major_formatter(PercentFormatter(100))
-    ax.tick_params(left=False)
-    ax.grid(axis="x", color=LIGHT)
+    ax.set_xlabel(xlabel, fontsize=8.5, labelpad=9)
+    ax.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
     ax.set_axisbelow(True)
+    ax.tick_params(axis="y", length=0, pad=9, labelsize=8.2)
+    ax.tick_params(axis="x", length=0, labelsize=8)
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(False)
 
-    for spine in ("top", "right", "left"):
-        ax.spines[spine].set_visible(False)
 
-    for index, (percentage, count) in enumerate(zip(percentages, counts)):
-        label = f"{int(count)} ({percentage:.1f}%)"
-        inside = percentage >= 65
-        ax.text(
-            percentage - 1.2 if inside else percentage + 1.1,
-            index,
-            label,
-            ha="right" if inside else "left",
-            va="center",
-            color="white" if inside else TEXT,
-            fontsize=8.5,
-            fontweight="bold" if inside else "normal",
-        )
+def horizontal_bars(ax, frame: pd.DataFrame, *, color=BLUE, colors=None,
+                    label_column="category", percent_column="pct",
+                    count_column="n", wrap=34, max_x=110,
+                    xlabel="Share of respondents", bar_height=0.58,
+                    annotation_size=8.1):
+    frame = frame.sort_values(percent_column, ascending=False).reset_index(drop=True)
+    labels = [textwrap.fill(str(v), width=wrap) for v in frame[label_column]]
+    values = frame[percent_column].astype(float).to_numpy()
+    counts = frame[count_column].astype(int).to_numpy()
+    positions = np.arange(len(frame))
+    bar_colors = colors if colors is not None else [color] * len(frame)
+    ax.barh(positions, values, height=bar_height, color=bar_colors,
+            edgecolor="none", zorder=3)
+    ax.set_yticks(positions)
+    ax.set_yticklabels(labels)
+    ax.invert_yaxis()
+    style_axis(ax, xmax=max_x, xlabel=xlabel)
+
+    for y, (value, count) in enumerate(zip(values, counts)):
+        label = f"{count}  ({value:.1f}%)"
+        ax.text(value + 1.3, y, label, ha="left", va="center",
+                fontsize=annotation_size, color=TEXT, fontweight="bold")
+    return frame
+
+
+def save(fig, filename: str) -> None:
+    fig.savefig(OUT / filename, dpi=300, bbox_inches="tight", pad_inches=0.22)
+    plt.close(fig)
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
-    # Remove filenames from the earlier demographic-heavy figure set.
-    for filename in LEGACY_FILES:
-        stale_path = OUT / filename
-        if stale_path.exists():
-            stale_path.unlink()
+    # Remove figure filenames from older releases; publish exactly the five current figures.
+    for path in OUT.glob("*.png"):
+        if path.name not in FIGURES:
+            path.unlink()
 
-    channels = read("communication_channels.csv").sort_values("pct")
-    figure = base(
-        "Channels through which participants receive messages with links",
-        "Multiple selections were allowed; percentages may exceed 100% when added.",
-        "Only categories meeting the minimum public cell-size rule are shown.",
+    # 01 — communication channels
+    channels = read("communication_channels.csv")
+    fig = canvas(
+        "Where participants receive messages with links",
+        "Multiple selections were allowed · Valid respondents: 82",
+        "Percentages use all respondents who answered. Because multiple selections were allowed, totals may exceed 100%. Categories below n=5 are not displayed.",
     )
-    axis = figure.add_axes([0.30, 0.19, 0.66, 0.62])
-    horizontal_bars(axis, channels.category, channels.pct, channels.n, wrap=33)
-    axis.set_xlabel("% of all respondents")
-    figure.savefig(OUT / "fig01_communication_channels.png", dpi=300, bbox_inches="tight")
-    plt.close(figure)
+    ax = fig.add_axes([0.34, 0.17, 0.59, 0.66])
+    horizontal_bars(ax, channels, color=TEAL, wrap=34, max_x=110,
+                    xlabel="Share of respondents")
+    save(fig, FIGURES[0])
 
+    # 02 — self-reported phishing awareness
     phishing = read("phishing_awareness.csv")
-    figure = base(
-        "Prior awareness of phishing (self-reported)",
-        "Share of the 82 respondents selecting each statement; this is familiarity with the term, not demonstrated recognition.",
-        "Self-reported awareness is not a direct measure of practical skill.",
+    order = [
+        "No, had never heard of it",
+        "Yes, I know what it means",
+        "Heard of it, but cannot explain it",
+    ]
+    phishing["_order"] = phishing["category"].map({v: i for i, v in enumerate(order)})
+    fig = canvas(
+        "Self-reported awareness of phishing",
+        "How participants described their familiarity with the term · Valid respondents: 82",
+        "This measures familiarity with the term, not demonstrated ability to recognise a phishing attempt. Categories below n=5 are not displayed.",
     )
-    axis = figure.add_axes([0.30, 0.21, 0.66, 0.59])
-    horizontal_bars(axis, phishing.category, phishing.pct, phishing.n,
-                    [BLUE, MID, GREY], wrap=34)
-    axis.set_xlabel("% of respondents")
-    figure.savefig(OUT / "fig02_phishing_awareness.png", dpi=300, bbox_inches="tight")
-    plt.close(figure)
+    ax = fig.add_axes([0.39, 0.19, 0.54, 0.63])
+    frame = phishing.sort_values("_order", ascending=True).reset_index(drop=True)
+    labels = [textwrap.fill(str(v), 38) for v in frame["category"]]
+    vals = frame["pct"].astype(float).to_numpy()
+    ns = frame["n"].astype(int).to_numpy()
+    colors = [BLUE, TEAL, AMBER]
+    y = np.arange(len(frame))
+    ax.barh(y, vals, color=colors, height=0.62, edgecolor="none", zorder=3)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels)
+    ax.invert_yaxis()
+    style_axis(ax, xmax=110, xlabel="Share of respondents")
+    for yi, (v, n) in enumerate(zip(vals, ns)):
+        ax.text(v + 1.3, yi, f"{n}  ({v:.1f}%)", va="center", ha="left",
+                fontsize=8.2, color=TEXT, fontweight="bold")
+    save(fig, FIGURES[1])
 
-    indicators = read("suspicious_indicators.csv").sort_values("pct")
+    # 03 — suspicious indicators and breadth of recognition
+    indicators = read("suspicious_indicators.csv")
     breadth = read("indicator_breadth.csv")
-    figure = base(
+    fig = canvas(
         "Recognition of suspicious-message indicators",
-        "Left: selected warning signs. Right: number of five genuine signs selected per participant.",
-        "Low-frequency options are omitted; all published categories meet the minimum cell-size rule.",
+        "Selected warning signs and the number of genuine warning signs identified per participant · N=82",
+        "The first panel allows multiple selections. The second groups participants by how many of the five genuine warning signs they selected. Categories below n=5 are not displayed.",
+        size=(12.2, 6.9),
     )
-    grid = figure.add_gridspec(
-        1, 2, left=0.30, right=0.96, top=0.78, bottom=0.21,
-        wspace=0.7, width_ratios=[1.55, 1],
-    )
-    left_axis = figure.add_subplot(grid[0])
-    horizontal_bars(left_axis, indicators.category, indicators.pct,
-                    indicators.n, wrap=33)
-    left_axis.set_title("Each warning sign selected", loc="left")
+    left = fig.add_axes([0.29, 0.18, 0.39, 0.64])
+    horizontal_bars(left, indicators, color=BLUE, wrap=34, max_x=115,
+                    xlabel="Share of respondents", annotation_size=7.6, bar_height=0.56)
+    left.set_title("Warning signs selected", loc="left", fontsize=10,
+                   color=NAVY, fontweight="bold", pad=13)
 
-    right_axis = figure.add_subplot(grid[1])
-    horizontal_bars(right_axis, breadth.category, breadth.pct,
-                    breadth.n, [MID] * len(breadth), wrap=22)
-    right_axis.set_title("Signs selected per participant", loc="left")
-    figure.savefig(OUT / "fig03_suspicious_indicators.png", dpi=300, bbox_inches="tight")
-    plt.close(figure)
+    right = fig.add_axes([0.77, 0.22, 0.18, 0.60])
+    horizontal_bars(right, breadth, color=TEAL, wrap=23, max_x=115,
+                    xlabel="Share of respondents", annotation_size=7.2, bar_height=0.56)
+    right.set_title("Signs identified per person", loc="left", fontsize=10,
+                    color=NAVY, fontweight="bold", pad=13)
+    save(fig, FIGURES[2])
 
+    # 04 — safe aggregate scenario outcome + participant distribution
     scenario = read("scenario_aggregate.csv").iloc[0]
     distribution = read("scenario_participant_distribution.csv")
-    figure = base(
-        "Practical scenarios: aggregate response pattern",
-        "Across four hypothetical scenarios, most answer selections matched the project-defined security-conscious option.",
-        "The denominator is 328 answer opportunities (82 participants × 4 scenarios), not 328 people.",
+    fig = canvas(
+        "Responses to four practical scam scenarios",
+        "Security-conscious choices across hypothetical situations · 82 participants × 4 scenarios",
+        "The left panel counts 328 answer opportunities, not 328 people. The right panel groups participants by their total number of security-conscious choices. Scenario-by-scenario counts are withheld under the disclosure rule.",
+        size=(11.6, 6.5),
     )
-    grid = figure.add_gridspec(
-        1, 2, left=0.14, right=0.96, top=0.76, bottom=0.22,
-        wspace=0.45, width_ratios=[1.3, 1],
-    )
-    left_axis = figure.add_subplot(grid[0])
-    left_axis.barh([0], [scenario.pct_secure], color=BLUE, height=0.45)
-    left_axis.barh([0], [scenario.pct_other], left=[scenario.pct_secure],
-                   color=ORANGE, height=0.45)
-    left_axis.set_xlim(0, 100)
-    left_axis.xaxis.set_major_formatter(PercentFormatter(100))
-    left_axis.set_yticks([0])
-    left_axis.set_yticklabels(["All four scenarios"])
-    left_axis.set_xlabel("% of 328 answer opportunities")
-    left_axis.text(
-        scenario.pct_secure / 2, 0,
-        f"{int(scenario.n_secure)} / {int(scenario.response_opportunities)}\n{scenario.pct_secure:.1f}%",
-        ha="center", va="center", color="white", fontweight="bold",
-    )
-    left_axis.text(
-        scenario.pct_secure + scenario.pct_other / 2, 0,
-        str(int(scenario.n_other)),
-        ha="center", va="center", color="white", fontweight="bold",
-    )
-    left_axis.grid(axis="x", color=LIGHT)
-    left_axis.set_axisbelow(True)
-    left_axis.set_title("Aggregate answer selections", loc="left")
-    for spine in ("top", "right", "left"):
-        left_axis.spines[spine].set_visible(False)
+    left = fig.add_axes([0.13, 0.31, 0.44, 0.33])
+    secure = float(scenario["pct_secure"])
+    other = float(scenario["pct_other"])
+    left.barh([0], [secure], color=TEAL, height=0.48, edgecolor="none", zorder=3)
+    left.barh([0], [other], left=[secure], color=CORAL, height=0.48,
+              edgecolor="none", zorder=3)
+    left.set_xlim(0, 110)
+    left.xaxis.set_major_locator(MultipleLocator(20))
+    left.xaxis.set_major_formatter(PercentFormatter(100))
+    left.set_yticks([0])
+    left.set_yticklabels(["All four scenarios"])
+    left.set_xlabel("Share of answer opportunities", fontsize=8.5, labelpad=9)
+    left.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
+    left.set_axisbelow(True)
+    left.tick_params(axis="both", length=0, labelsize=8)
+    for side in ("top", "right", "left", "bottom"):
+        left.spines[side].set_visible(False)
+    left.text(secure / 2, 0,
+              f"{int(scenario['n_secure'])}/{int(scenario['response_opportunities'])}\n{secure:.1f}%",
+              ha="center", va="center", color="white", fontsize=9,
+              fontweight="bold")
+    left.text(secure + other + 1.5, 0,
+              f"{int(scenario['n_other'])}  ({other:.1f}%)",
+              ha="left", va="center", color=TEXT, fontsize=8, fontweight="bold")
+    left.set_title("All answer selections", loc="left", fontsize=10,
+                   color=NAVY, fontweight="bold", pad=13)
 
-    right_axis = figure.add_subplot(grid[1])
-    horizontal_bars(right_axis, distribution.category, distribution.pct,
-                    distribution.n, [BLUE, MID], wrap=25)
-    right_axis.set_title("Participant-level result", loc="left")
-    right_axis.set_xlabel("% of participants")
-    figure.savefig(OUT / "fig04_practical_scenarios.png", dpi=300, bbox_inches="tight")
-    plt.close(figure)
+    right = fig.add_axes([0.68, 0.25, 0.27, 0.46])
+    horizontal_bars(right, distribution, color=BLUE, wrap=25, max_x=110,
+                    xlabel="Share of participants", annotation_size=8, bar_height=0.55)
+    right.set_title("Participant-level result", loc="left", fontsize=10,
+                    color=NAVY, fontweight="bold", pad=13)
+    save(fig, FIGURES[3])
 
+    # 05 — rating summary only; never expose the detailed star distribution.
     rating = read("rating_summary_public.csv").set_index("metric")["value"]
-    mean = float(str(rating.loc["Mean rating (rounded to one decimal)"]).split()[0])
-    median = str(rating.loc["Median rating"])
-    figure = base(
+    mean_text = str(rating.loc["Mean rating (rounded to one decimal)"])
+    mean = float(mean_text.split("/")[0].strip())
+    median = float(str(rating.loc["Median rating"]))
+    fig = canvas(
         "Evaluation of the educational guidance",
-        "One five-star item asked whether the guidance was clear and useful. Detailed frequencies are not published.",
-        "Mean and median describe satisfaction; they are not evidence of knowledge gain.",
+        "A single five-star item asked whether the guidance was clear and useful · Valid respondents: 82",
+        "Only summary statistics are published. Detailed star-rating frequencies are withheld under the minimum-cell rule. Satisfaction ratings do not establish knowledge gain or behaviour change.",
     )
-    figure.text(0.28, 0.56, "MEAN RATING", ha="center",
-                fontsize=11, color=MUTED, fontweight="bold")
-    figure.text(0.28, 0.39, f"{mean:.1f} / 5", ha="center",
-                fontsize=34, color=BLUE, fontweight="bold")
-    figure.text(0.72, 0.56, "MEDIAN RATING", ha="center",
-                fontsize=11, color=MUTED, fontweight="bold")
-    figure.text(0.72, 0.39, median, ha="center",
-                fontsize=34, color=BLUE, fontweight="bold")
-    figure.text(
-        0.5, 0.23,
-        "Detailed star-rating counts are withheld under the disclosure rule.",
-        ha="center", fontsize=8, color=MUTED,
-    )
-    figure.savefig(OUT / "fig05_guidance_evaluation.png", dpi=300, bbox_inches="tight")
-    plt.close(figure)
+    ax = fig.add_axes([0.16, 0.40, 0.72, 0.18])
+    ax.barh([0], [mean], color=AMBER, height=0.46, edgecolor="none", zorder=3)
+    ax.set_xlim(0, 5.45)
+    ax.set_xticks(np.arange(0, 5.1, 1))
+    ax.set_xlabel("Mean rating on a five-star scale", fontsize=8.5, labelpad=9)
+    ax.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
+    ax.set_axisbelow(True)
+    ax.set_yticks([0])
+    ax.set_yticklabels(["Mean score"])
+    ax.tick_params(axis="both", length=0, labelsize=8)
+    for side in ("top", "right", "left", "bottom"):
+        ax.spines[side].set_visible(False)
+    ax.text(5.12, 0, f"{mean:.1f} / 5", va="center", ha="left",
+            fontsize=10, color=NAVY, fontweight="bold")
+    ax.axvline(median, color=BLUE, linewidth=2, ymin=0.28, ymax=0.72, zorder=4)
+    fig.text(0.50, 0.245, "MEDIAN", ha="center", va="center",
+             fontsize=9, color=MUTED, fontweight="bold")
+    fig.text(0.50, 0.175, f"{median:g} / 5", ha="center", va="center",
+             fontsize=24, color=BLUE, fontweight="bold")
+    save(fig, FIGURES[4])
 
-    print(f"Generated 5 public-safe figures in {OUT}")
+    actual = {path.name for path in OUT.glob("*.png")}
+    expected = set(FIGURES)
+    if actual != expected:
+        raise RuntimeError(f"Unexpected figure set: {sorted(actual ^ expected)}")
+
+    print(f"Generated {len(FIGURES)} public-safe figures in {OUT}")
 
 
 if __name__ == "__main__":
