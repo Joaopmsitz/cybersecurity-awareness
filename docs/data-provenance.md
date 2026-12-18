@@ -38,7 +38,7 @@ python -m pip install -r requirements.txt
 python analysis/scripts/make_figures.py
 ```
 
-Re-running the complete analysis requires authorised local access to the original Excel export. Place it at `data/private/responses.xlsx`, install the private dependencies and run `RUN_ANALYSIS.ps1` on Windows PowerShell. The raw workbook and detailed intermediate aggregates are not distributed because they contain or may expose participant-level information.
+Re-running the complete analysis requires authorised local access to the original Excel export. Place it at `data/private/responses.xlsx`, install the project dependencies listed in `requirements.txt`, and run `RUN_ANALYSIS.ps1` on Windows PowerShell. The raw workbook and detailed intermediate aggregates are not distributed because they contain or may expose participant-level information.
 
 This means readers can inspect the analysis code and reproduce the visualisations from the public tables, but cannot independently recompute the underlying statistics from raw responses using this repository alone.
 
@@ -46,4 +46,4 @@ This means readers can inspect the analysis code and reproduce the visualisation
 
 The project author confirms that faculty authorisation for publication of the aggregated findings was obtained. The repository publishes disclosure-controlled aggregate tables and figures only. It does not publish the original workbook, respondent-level records, exact timestamps, exact ages, raw occupation answers, free-text responses or private intermediate aggregates.
 
-The public release is not presented as an independent third-party audit or formal research ethics review.
+The original Apps Script is intentionally not published. It contains the Google Form ID and a conditional `deleteAllResponses()` operation that can irreversibly delete stored responses. The public release is not presented as an independent third-party audit or formal research ethics review.
