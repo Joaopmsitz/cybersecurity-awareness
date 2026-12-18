@@ -12,7 +12,7 @@ The original script contains the private Google Form ID and a conditional call t
 
 ## Analysis and figures
 
-The project contains a private-data analysis stage and a separate public-output stage. Detailed aggregates are written locally; the disclosure-control step removes or combines low-frequency cells before anything is copied to the public output directory. The seven figures in `results/figures/` are generated only from the public-safe CSV files.
+The project contains a private-data analysis stage and a separate public-output stage. Detailed aggregates are written locally; the disclosure-control step removes or combines low-frequency cells before anything is copied to the public output directory. The five figures in `results/figures/` are generated only from the public-safe CSV files.
 
 Install all project dependencies from the repository root:
 
