@@ -1,99 +1,169 @@
-# Cybersecurity Awareness: Digital Safety in Everyday Life
+# Cybersecurity Awareness
+## Digital Safety in Everyday Life: Recognizing Scams and Protecting Yourself
 
-An independent cybersecurity-awareness project focused on phishing, digital fraud, social engineering, and safer everyday online behaviour.
+An applied cybersecurity-awareness project developed around the educational initiative **“Cópia de Segurança Digital no Dia a Dia: Como Reconhecer Golpes e se Proteger”** (*Digital Safety in Everyday Life: How to Recognize Scams and Protect Yourself*).
 
-The project combines an educational Google Forms questionnaire, practical scam scenarios, targeted Google Apps Script automation, and descriptive analysis of **82 voluntary participant responses** collected from **22–27 October 2026**.
+The project turns common online-fraud patterns into practical learning material and a structured questionnaire. It combines **Google Forms**, targeted **Google Apps Script** automation, and a reproducible **Python** workflow for descriptive analysis and privacy-conscious reporting.
 
-> **Publication note:** the aggregate outputs in this review package apply a minimum public cell-size rule of five. Before publishing the repository, confirm that the participant information and consent process permits public dissemination of aggregated findings. The recorded consent was for academic participation/use; broader public disclosure has not been independently confirmed.
+**Project snapshot**
+
+| | |
+|---|---|
+| **Focus** | Phishing, social engineering, suspicious links, impersonation and digital scams |
+| **Questionnaire** | Google Forms, with educational guidance and four practical scenarios |
+| **Responses analysed** | 82 voluntary participant submissions |
+| **Collection period** | 22–27 October 2026 |
+| **Analysis** | Descriptive statistics, aggregate reporting and disclosure control |
+| **Main tools** | Python, pandas, matplotlib, Google Forms, Google Apps Script and Git |
+
+> **Scope:** These findings describe the people who voluntarily answered this questionnaire. They are not representative estimates for the Brazilian population and should not be interpreted as proof of learning gains or real-world cybersecurity competence.
 
 ## Project objectives
 
-- Raise awareness of phishing, suspicious links, impersonation, fake online stores, urgent payment requests, and verification-code scams.
-- Present practical scenarios based on common social-engineering patterns.
-- Describe participants' reported awareness, selected warning signs, and responses to hypothetical scenarios.
-- Document targeted Google Forms automation using Google Apps Script (`FormApp`).
-- Build a repeatable Python workflow for aggregate analysis and privacy-conscious visualization.
+- Explain how phishing and social-engineering attempts use urgency, impersonation, suspicious links, fake offers and requests for money or verification codes.
+- Help participants identify warning signs in everyday digital communications.
+- Use realistic, hypothetical situations to let participants consider safer responses.
+- Document targeted automation used to update an existing Google Form.
+- Analyse the collected responses with a repeatable Python workflow while keeping participant-level information private.
 
-## Technologies
+## What I built
 
-| Technology | Role |
-|---|---|
-| Google Forms | Questionnaire delivery and response collection |
-| Google Apps Script / JavaScript | Targeted updates to an existing form using `FormApp` |
-| Python | Statistical processing and chart generation |
-| pandas | Tabular data processing |
-| matplotlib | Reproducible charts |
-| Git | Version control and project organization |
+### 1. Educational questionnaire and practical scenarios
+
+Designed and delivered an online questionnaire covering digital habits, familiarity with phishing, suspicious-message indicators and everyday account-safety practices. The educational guidance was presented before four practical scenarios involving:
+
+- A bank message containing an urgent link.
+- A family-member impersonation attempt requesting a Pix transfer.
+- A suspicious online store.
+- A request to share a verification code.
+
+The scenarios were designed to assess which options participants selected after reading the guidance. They are hypothetical situations, not simulations of actual user behaviour during a live scam.
+
+### 2. Targeted Google Forms automation
+
+Used **Google Apps Script (FormApp)** to make controlled updates to an existing form, including managing a question in a specific section and configuring a native five-star rating item. **LockService** was used as a concurrency guard.
+
+The automation was targeted maintenance, not a script that generated the entire form. The repository documents the implementation rather than distributing an executable form-modification script.
+
+### 3. Python analysis and privacy-aware reporting
+
+Built a multi-stage workflow using **Python, pandas and matplotlib**:
+
+1. Read the original response workbook from a local, private directory.
+2. Standardise and analyse questionnaire responses using question-specific valid denominators.
+3. Produce detailed intermediate aggregates locally.
+4. Apply disclosure controls before preparing public tables.
+5. Generate the seven published figures from the public-safe aggregate data.
+6. Run automated tests on analysis helpers and public outputs.
+
+Public demographic categories are merged or omitted when they contain fewer than five participants. Complementary suppression is also applied where a small category could otherwise be inferred from totals. No respondent-level records, exact timestamps, exact ages, raw occupation answers or free-text responses are published.
 
 ## Selected findings
 
-- **82** voluntary submissions were retained; no submission was excluded by timestamp.
-- **42.7%** reported that they had never heard of phishing; **39.0%** said they knew what the term meant.
-- WhatsApp was the most frequently selected channel for receiving messages containing links (**78.0%**, multiple selection).
-- Across the four practical scenarios, **313 of 328 response opportunities (95.4%)** were answered with the project-defined security-conscious option. This is not a participant count and does not demonstrate real-world competence.
-- The mean guidance rating was **4.9/5** (rounded to one decimal); the median was **5**. The detailed star distribution is withheld under the public disclosure rules.
+The analysis retained **all 82 submissions**. Optional questions have different denominators, so each percentage should be read with its corresponding base.
 
-See [the findings](docs/findings.md) and [the figures](results/figures/).
+| Finding | Result |
+|---|---:|
+| Participants who had never heard of the term *phishing* | **42.7%** (35/82) |
+| Participants who said they knew what phishing means | **39.0%** (32/82) |
+| Participants who selected WhatsApp as a channel for receiving messages with links | **78.0%** (64/82) |
+| Security-conscious selections across the four scenarios | **95.4%** (313/328 response opportunities) |
+| Participants who selected the intended security-conscious option in all four scenarios | **92.7%** (76/82) |
+| Mean rating for the educational guidance | **4.9/5**; median **5** |
 
-## Visualizations
+**How to interpret the scenario result:** 313/328 is a count of response opportunities (82 participants × 4 scenarios), not 328 people. The scenarios came after the educational guidance, and there was no comparable pre-test. The result therefore describes post-guidance questionnaire choices; it does not establish that the material caused learning or changed real-world behaviour.
 
+More detail, denominators and interpretation notes are available in [the findings report](docs/findings.md).
+
+## Visual results
+
+### Participant profile
 ![Participant profile](results/figures/fig01_participant_profile.png)
+
+### Age distribution
 ![Age distribution](results/figures/fig02_age_groups.png)
+
+### Communication channels
 ![Communication channels](results/figures/fig03_communication_channels.png)
+
+### Phishing awareness
 ![Phishing awareness](results/figures/fig04_phishing_awareness.png)
+
+### Suspicious-message indicators
 ![Suspicious indicators](results/figures/fig05_suspicious_indicators.png)
+
+### Practical scenarios
 ![Practical scenarios](results/figures/fig06_practical_scenarios.png)
+
+### Evaluation of the guidance
 ![Guidance evaluation](results/figures/fig07_guidance_evaluation.png)
 
-## Repository structure
+## Technology stack
 
-```text
-cybersecurity-awareness/
-├── README.md
-├── docs/
-│   ├── methodology.md
-│   ├── implementation.md
-│   ├── findings.md
-│   ├── privacy-and-ethics.md
-│   └── review-notes.md
-├── scripts/
-│   └── apps-script/
-│       ├── README.md
-│       └── reference-only.md
-├── analysis/
-│   ├── public-data/
-│   └── scripts/
-│       ├── sanitize_public_outputs.py
-│       └── make_figures.py
-├── results/
-│   └── figures/
-└── .gitignore
-```
+| Technology | How it was used |
+|---|---|
+| **Google Forms** | Questionnaire delivery and response collection |
+| **Google Apps Script (FormApp)** | Targeted updates to an existing form |
+| **Python** | Data processing, analysis and automation |
+| **pandas** | Data cleaning, aggregation and tabular outputs |
+| **matplotlib** | Reproducible visualisations |
+| **Git / GitHub** | Version control and project documentation |
 
-## Reproducing the public figures
+## Repository guide
 
-The figures in this package are generated only from disclosure-controlled aggregate CSVs. They do not require the private response workbook.
+| Path | Contents |
+|---|---|
+| [analysis/scripts/](analysis/scripts/) | Analysis, disclosure sanitisation, figure generation and tests |
+| [analysis/public-data/](analysis/public-data/) | Aggregated, disclosure-controlled CSV and JSON outputs |
+| [results/figures/](results/figures/) | Seven published charts |
+| [docs/methodology.md](docs/methodology.md) | Study design, collection sequence, denominators and limitations |
+| [docs/findings.md](docs/findings.md) | Detailed descriptive results |
+| [docs/implementation.md](docs/implementation.md) | Google Forms and Apps Script implementation notes |
+| [docs/privacy-and-ethics.md](docs/privacy-and-ethics.md) | Privacy and disclosure-control approach |
+| [scripts/apps-script/](scripts/apps-script/) | Documentation of the targeted form automation |
 
-```bash
+## Reproducing the outputs
+
+### Regenerate the public figures
+
+The public figures are generated exclusively from the disclosure-controlled files in **analysis/public-data/**. The private response workbook is not required.
+
+~~~bash
 python -m pip install -r requirements.txt
 python analysis/scripts/make_figures.py
-```
+~~~
 
-To rebuild public aggregates from the full private analysis, first run the private analysis in your local repository, then run:
+### Rebuild the analysis locally (maintainer workflow)
 
-```bash
-python analysis/scripts/sanitize_public_outputs.py
-python analysis/scripts/make_figures.py
-```
+The full analysis workflow requires the original workbook, which is intentionally **not included** in this repository. Keep it at **data/private/responses.xlsx** on your local machine; that directory is excluded by **.gitignore**.
 
-The source workbook belongs in a private, git-ignored directory such as `data/private/`. Never commit the raw workbook, unredacted exports, private occupation map, timestamps, or individual response records. The private-analysis script must be reviewed locally before execution; this package does not include or execute the raw-data analysis stage.
+On Windows PowerShell:
+
+~~~powershell
+python -m pip install -r requirements-private.txt
+.\RUN_ANALYSIS.ps1
+~~~
+
+The script runs the private analysis, sanitises the aggregate outputs, regenerates the figures and executes the test suite. Do not upload the private workbook or the intermediate files in **analysis/aggregated-data/**.
 
 ## Methodological limitations
 
-This was a voluntary, non-probability sample described in the project plan as family members and people close to the local community. Results are descriptive and cannot be generalized to the Brazilian population. The educational section preceded the practical scenarios, but no comparable pre-intervention measurement was collected; therefore, the results do not establish learning gains. The scenario options may also contain wording or position cues. The five-star item combines clarity and usefulness into a single question.
+- **Voluntary convenience sample:** participants were not selected through probability sampling; results cannot be generalised to the wider population.
+- **No baseline measurement:** there was no comparable pre-intervention test, so learning gains cannot be measured.
+- **Hypothetical scenarios:** selected answers do not demonstrate how someone would behave during an actual scam.
+- **Potential answer cues:** wording and option position may influence selections.
+- **Single-item evaluation:** the five-star item combines clarity and usefulness and should be interpreted as a satisfaction measure.
 
-## Privacy and release status
+These limitations are documented alongside the results rather than hidden behind the headline percentages.
 
-The public tables omit categories below five participants and avoid complementary disclosures. Exact timestamps, exact ages, raw occupation strings, free-text responses, and respondent-level data are not included. The original Apps Script is not included as executable source; only its documented scope is provided.
+## Privacy and responsible publication
 
-**Do not publish until public disclosure of aggregated results has been confirmed as compatible with the information given to participants and any applicable academic requirements.**
+Institutional authorisation for publication of the **aggregated findings** was obtained. The repository applies additional disclosure controls: small categories are suppressed or combined, reconstructible complementary counts are withheld, and individual-level data is excluded.
+
+The original response workbook, private intermediate aggregates, private occupation mapping, exact timestamps, exact ages and free-text answers must remain local and must never be committed. The public Apps Script material is documentation-only; it does not contain an executable updater for the live form.
+
+For the full approach, see [Privacy and Ethics](docs/privacy-and-ethics.md).
+
+---
+
+*Developed as an independent applied cybersecurity-awareness project.*
