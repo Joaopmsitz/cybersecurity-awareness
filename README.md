@@ -5,8 +5,6 @@
 
 An applied cybersecurity-awareness project combining phishing education, practical social-engineering scenarios, Google Forms automation, and privacy-conscious Python analysis.
 
-The project was developed around the educational initiative **“Cópia de Segurança Digital no Dia a Dia: Como Reconhecer Golpes e se Proteger”** (*Digital Safety in Everyday Life: How to Recognize Scams and Protect Yourself*).
-
 ## Project at a glance
 
 | | |
