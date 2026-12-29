@@ -1,6 +1,6 @@
 # Privacy and Ethics
 
-## Data minimisation
+## Data minimization
 
 The source questionnaire included optional demographic and other profile questions. The public repository contains no respondent-level records, exact timestamps, exact ages, raw occupation strings, free-text answers, response IDs, contact details, Google Form IDs, credentials, or hashes of the private workbook.
 
@@ -18,7 +18,7 @@ The dataset includes participants under 18. The public release does not include 
 
 ## Consent and publication scope
 
-The project author confirms that faculty authorisation for public dissemination of the **aggregated findings** was obtained. The public repository is limited to disclosure-controlled tables and charts. This confirmation is not an authorisation to publish the raw workbook, individual responses, exact timestamps, free-text answers or other respondent-level information.
+The project author confirms that faculty authorization for public dissemination of the **aggregated findings** was obtained. The public repository is limited to disclosure-controlled tables and charts. This confirmation is not an authorization to publish the raw workbook, individual responses, exact timestamps, free-text answers or other respondent-level information.
 
 This repository does not claim a separate formal research ethics committee review, parental consent documentation, or permission to release identifiable data. The original workbook remains private.
 

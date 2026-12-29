@@ -34,4 +34,4 @@ Demographic breakdowns and response-completeness tables are intentionally exclud
 
 ## Limitations
 
-There was no comparable pre-intervention measure, so the results cannot establish knowledge improvement or educational effectiveness. The scenarios are hypothetical and do not measure behaviour during an actual scam. Answer wording and answer position may cue the intended choice. The rating item combines clarity and usefulness in one response. The sample is voluntary and non-probability based.
+There was no comparable pre-intervention measure, so the results cannot establish knowledge improvement or educational effectiveness. The scenarios are hypothetical and do not measure behavior during an actual scam. Answer wording and answer position may cue the intended choice. The rating item combines clarity and usefulness in one response. The sample is voluntary and non-probability based.

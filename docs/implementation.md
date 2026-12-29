@@ -8,7 +8,7 @@ Google Forms was used to deliver the questionnaire and collect responses. The fo
 
 The project used a targeted Google Apps Script updater for an existing Google Form, not a form generator. It used the Forms Service (`FormApp`) to locate Section 5, identify anchor questions, create or update a fake-store multiple-choice item, position it, replace a linear scale with a native five-star `RatingItem`, and validate the result. `LockService` was used as a concurrency guard.
 
-The original script contains the private Google Form ID and a conditional call to `form.deleteAllResponses()`. This operation permanently deletes responses stored in Google Forms and must not be exposed in a public code sample or run casually. The script is intentionally not included in this repository; only its behaviour is documented.
+The original script contains the private Google Form ID and a conditional call to `form.deleteAllResponses()`. This operation permanently deletes responses stored in Google Forms and must not be exposed in a public code sample or run casually. The script is intentionally not included in this repository; only its behavior is documented.
 
 ## Analysis and figures
 

@@ -1,7 +1,8 @@
 # Cybersecurity Awareness
 
+## Digital Safety in Everyday Life: Recognizing Scams and Protecting Yourself
+
 [![Public data and figure checks](https://github.com/Joaopmsitz/cybersecurity-awareness/actions/workflows/public-data-checks.yml/badge.svg)](https://github.com/Joaopmsitz/cybersecurity-awareness/actions/workflows/public-data-checks.yml)
-### Digital Safety in Everyday Life: Recognizing Scams and Protecting Yourself
 
 An applied cybersecurity-awareness project combining phishing education, practical social-engineering scenarios, Google Forms automation, and privacy-conscious Python analysis.
 
@@ -9,15 +10,15 @@ An applied cybersecurity-awareness project combining phishing education, practic
 
 | | |
 |---|---|
-| **Responses analysed** | 82 voluntary submissions |
+| **Responses analyzed** | 82 voluntary submissions |
 | **Collection period** | 22–27 October 2026 |
 | **Practical scenarios** | 4 |
 | **Core technologies** | Python, pandas, matplotlib, Google Forms and Google Apps Script |
-| **Deliverables** | Automated analysis pipeline, disclosure-controlled datasets and 5 visualisations |
+| **Deliverables** | Automated analysis pipeline, disclosure-controlled datasets and 5 visualizations |
 
 ## What I built
 
-- **Awareness questionnaire:** created an educational flow covering phishing, suspicious links, impersonation, fake online stores, fraudulent Pix requests and verification-code scams.
+- **Awareness questionnaire:** created an educational flow ([try the questionnaire](https://forms.gle/LzGZymRPoRMbePrU9) — in Portuguese; the published dataset is the October 2026 snapshot, and any new responses are not included in the analysis) covering phishing, suspicious links, impersonation, fake online stores, fraudulent Pix requests and verification-code scams.
 - **Google Forms automation:** used Apps Script (`FormApp`) and `LockService` to update a section of an existing form, position a multiple-choice question and configure a five-star rating item.
 - **Python analysis pipeline:** processed the original Excel export locally, generated aggregate outputs, applied disclosure controls and produced reproducible charts.
 - **Privacy-conscious publication:** kept the source workbook, detailed intermediate aggregates, raw answers and the original form-modification script outside the public repository.
@@ -46,7 +47,7 @@ The scenario denominator represents 82 participants answering four scenarios eac
 ### Practical scenarios
 ![Practical scenarios](results/figures/fig04_practical_scenarios.png)
 
-The repository also includes visualisations of [communication channels](results/figures/fig01_communication_channels.png) and [guidance evaluation](results/figures/fig05_guidance_evaluation.png).
+The repository also includes visualizations of [communication channels](results/figures/fig01_communication_channels.png) and [guidance evaluation](results/figures/fig05_guidance_evaluation.png).
 
 ## Technology stack
 
@@ -54,7 +55,7 @@ The repository also includes visualisations of [communication channels](results/
 |---|---|
 | **Python** | Data processing and automation |
 | **pandas / NumPy** | Data cleaning, aggregation and calculations |
-| **matplotlib** | Reproducible visualisations |
+| **matplotlib** | Reproducible visualizations |
 | **Google Forms** | Questionnaire delivery and response collection |
 | **Google Apps Script** | Targeted updates to the existing form |
 | **Git / GitHub** | Version control and documentation |
@@ -65,10 +66,10 @@ The repository also includes visualisations of [communication channels](results/
 cybersecurity-awareness/
 ├── analysis/
 │   ├── public-data/       # Disclosure-controlled aggregate outputs
-│   └── scripts/           # Analysis, sanitisation, charts and tests
+│   └── scripts/           # Analysis, sanitization, charts and tests
 ├── docs/                  # Methodology, findings, implementation and privacy
 ├── results/
-│   └── figures/           # Five published visualisations
+│   └── figures/           # Five published visualizations
 ├── README.md
 ├── RUN_ANALYSIS.ps1       # Full local workflow (maintainer)
 └── requirements.txt
@@ -94,19 +95,19 @@ To rerun the full workflow on Windows, the maintainer must place the original wo
 .\RUN_ANALYSIS.ps1
 ~~~
 
-The full process reads the private workbook, creates detailed local aggregates, sanitises the public outputs, regenerates the figures and runs the test suite. The workbook and detailed aggregates are not distributed, so external readers can reproduce the charts from the public CSVs but cannot independently recompute the underlying statistics from raw responses.
+The full process reads the private workbook, creates detailed local aggregates, sanitizes the public outputs, regenerates the figures and runs the test suite. The workbook and detailed aggregates are not distributed, so external readers can reproduce the charts from the public CSVs but cannot independently recompute the underlying statistics from raw responses.
 
 ## Methodological limitations
 
-- The sample was voluntary and non-probabilistic; results cannot be generalised to the Brazilian population.
+- The sample was voluntary and non-probabilistic; results cannot be generalized to the Brazilian population.
 - No comparable pre-intervention measurement was collected.
-- The scenarios were hypothetical and do not measure behaviour during a real scam.
+- The scenarios were hypothetical and do not measure behavior during a real scam.
 - Wording and answer-position cues may have influenced choices.
 - The five-star item combines clarity and usefulness into one rating.
 
 ## Privacy and responsible publication
 
-The project author confirms faculty authorisation for publication of the **aggregated findings**. Public outputs omit respondent-level records, exact timestamps, exact ages, occupation breakdowns, response-completeness tables and free-text answers. A minimum public cell-size rule of five is applied to published count tables.
+The project author confirms faculty authorization for publication of the **aggregated findings**. Public outputs omit respondent-level records, exact timestamps, exact ages, occupation breakdowns, response-completeness tables and free-text answers. A minimum public cell-size rule of five is applied to published count tables.
 
 The original Apps Script is not included because it contains the private Google Form ID and a conditional `deleteAllResponses()` operation that can irreversibly delete stored responses. Its implementation is described without exposing executable form-modification code.
 
@@ -117,6 +118,10 @@ The original Apps Script is not included because it contains the private Google 
 - [Implementation](docs/implementation.md)
 - [Data provenance and reproducibility](docs/data-provenance.md)
 - [Privacy and ethics](docs/privacy-and-ethics.md)
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/joaopmsitz) · [GitHub](https://github.com/Joaopmsitz)
 
 ---
 

@@ -22,7 +22,7 @@ Across the four practical scenarios, **313 of 328 answer opportunities (95.4%)**
 
 At the participant level, 76 of 82 respondents (92.7%) selected the security-conscious option in all four scenarios; 6 (7.3%) selected it in three or fewer.
 
-The scenarios were presented after the educational guidance. Their results therefore describe choices made in a post-guidance questionnaire, but do not establish that the material caused learning or improved real-world behaviour. No pre-test or comparable baseline was collected.
+The scenarios were presented after the educational guidance. Their results therefore describe choices made in a post-guidance questionnaire, but do not establish that the material caused learning or improved real-world behavior. No pre-test or comparable baseline was collected.
 
 ## Evaluation of the guidance
 
@@ -32,7 +32,7 @@ The single five-star question produced a mean rating of **4.9/5** when rounded t
 
 - The sample is voluntary and non-probability based; findings are not generalisable to the Brazilian population.
 - There was no pre-test/post-test comparison.
-- The scenarios are hypothetical and do not measure behaviour during a real scam.
+- The scenarios are hypothetical and do not measure behavior during a real scam.
 - Wording and answer-position cues may influence choices.
 - High scenario selection rates indicate that most participants selected the intended answer in this questionnaire; they do not demonstrate overall cybersecurity competence.
 - Optional demographic information is excluded from the public release.
