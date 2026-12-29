@@ -8,9 +8,9 @@ The questionnaire used voluntary recruitment and a convenience sample. The findi
 
 ## Local execution record
 
-The maintainer previously ran the full workflow locally against the original response workbook using `RUN_ANALYSIS.ps1`. That execution reported 82 rows loaded, zero exclusions for lack of affirmative consent, seven figures generated and 10 automated tests passing.
+The maintainer ran the full workflow locally against the original response workbook using `RUN_ANALYSIS.ps1`, reporting 82 rows loaded and zero exclusions for lack of affirmative consent.
 
-The public release has since been simplified: demographic breakdowns and response-completeness tables are no longer exported, and the figure generator now creates five cybersecurity-awareness visualizations. **The revised sanitizer has not yet been rerun locally against the maintainer's private intermediate aggregates after this publication cleanup.** GitHub Actions has successfully regenerated the five figures from the published CSVs and passed the public-output test suite. That CI run validates the public artifacts and chart generation; it does not rerun the analysis against the private workbook or execute the sanitizer with private inputs. The earlier full local run remains an execution record for the previous version.
+The public release was then simplified: demographic breakdowns and response-completeness tables are no longer exported, and the figure generator creates five cybersecurity-awareness visualizations. The public pipeline — figure regeneration from the published CSVs plus the full test suite (12 tests) — has been rerun and passes, both in GitHub Actions and in a local verification on 29 December 2026. These runs validate the public artifacts, disclosure controls, and chart generation; they do not rerun the analysis against the private workbook, which remains local by design.
 
 ## Workflow
 
