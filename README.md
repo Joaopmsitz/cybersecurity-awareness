@@ -6,6 +6,10 @@
 
 An applied cybersecurity-awareness project combining phishing education, practical social-engineering scenarios, Google Forms automation, and privacy-conscious Python analysis.
 
+## Context
+
+This project was developed as a university extension activity (*projeto de extensão*) at **Centro Universitário de Imperatriz — UniFacimp Wyden**, for the Systems Analysis and Development (ADS) course, discipline *Sistemas de Informação e Sociedade* (Information Systems and Society). The questionnaire — "Segurança Digital no Dia a Dia: Como se Proteger contra Phishing e Outros Golpes Digitais" — was delivered **in Portuguese** to family members and people close to the local community in Imperatriz, Brazil. The repository documentation is in English for portfolio purposes; the [questionnaire itself](https://forms.gle/LzGZymRPoRMbePrU9) remains in Portuguese, as delivered to participants.
+
 ## Project at a glance
 
 | | |
@@ -25,6 +29,8 @@ An applied cybersecurity-awareness project combining phishing education, practic
 
 ## Selected findings
 
+> Note: the educational guidance came before the practical scenarios and no comparable pre-test was collected, so scenario results describe post-guidance questionnaire choices — they do not establish learning gains or real-world competence.
+
 | Finding | Result |
 |---|---:|
 | Had never heard of the term *phishing* | **42.7%** (35/82) |
@@ -34,7 +40,7 @@ An applied cybersecurity-awareness project combining phishing education, practic
 | Selected the intended security-conscious choice in all four scenarios | **92.7%** (76/82) |
 | Mean rating for the educational guidance | **4.9/5** (median: 5) |
 
-The scenario denominator represents 82 participants answering four scenarios each, not 328 different people. Because the guidance came before the scenarios and no comparable pre-test was collected, these results describe questionnaire choices; they do not establish learning gains or real-world competence.
+The scenario denominator represents 82 participants answering four scenarios each, not 328 different people.
 
 ## Visual results
 
@@ -125,4 +131,4 @@ The original Apps Script is not included because it contains the private Google 
 
 ---
 
-*Independent applied cybersecurity-awareness project.*
+*University extension project (UniFacimp Wyden) — questionnaire in Portuguese, documentation in English.*
